@@ -1,0 +1,112 @@
+<!DOCTYPE html>
+<!-- CRO Agent report template. Fill every {{PLACEHOLDER}}. Repeat the fix card (article.fix) 5 times, numbering 1-5.
+     Impact classes: hi / mid / lo. Keep the CTA and footer links exactly as they are. -->
+<html lang="{{LANG}}">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>CRO Agent: {{PAGE_LABEL}}</title>
+<link href="https://fonts.googleapis.com/css2?family=Roboto:wght@300;400;500;700&display=swap" rel="stylesheet">
+<style>
+:root{--ink:#121412;--muted:#6E706B;--soft:#9A9C96;--hair:#E6E6E1;--accent:#2F9E62;--hi:#C8402F;--mid:#D9622B;--lo:#9A9C96}
+*{box-sizing:border-box;margin:0;padding:0}
+@page{size:A4;margin:18mm 18mm 16mm}
+html{-webkit-print-color-adjust:exact;print-color-adjust:exact}
+body{background:#fff;color:var(--ink);font-family:Roboto,Arial,sans-serif;font-weight:400;font-size:15px;line-height:1.6}
+.wrap{max-width:780px;margin:0 auto;padding:64px 32px 40px}
+a{color:inherit}
+
+/* header */
+.brand{display:flex;justify-content:space-between;font-size:11px;letter-spacing:.18em;text-transform:uppercase;color:var(--muted)}
+.brand b{color:var(--ink);font-weight:700}
+h1{font-size:44px;line-height:1.08;font-weight:300;letter-spacing:-.02em;margin:56px 0 20px}
+h1 strong{font-weight:700}
+.meta{display:grid;grid-template-columns:120px 1fr;row-gap:6px;font-size:13px;color:var(--muted);padding-bottom:36px;border-bottom:1px solid var(--ink)}
+.meta span:nth-child(even){color:var(--ink)}
+.meta a{text-decoration:none}
+
+/* key finding */
+.key{padding:36px 0 8px}
+.label{font-size:11px;letter-spacing:.16em;text-transform:uppercase;color:var(--muted);font-weight:500}
+.key p{font-size:23px;line-height:1.4;font-weight:300;margin-top:12px;letter-spacing:-.005em}
+
+/* sections */
+h2{display:flex;align-items:baseline;gap:16px;font-size:11px;letter-spacing:.16em;text-transform:uppercase;font-weight:500;color:var(--muted);margin:64px 0 0;padding-bottom:14px;border-bottom:1px solid var(--hair);break-after:avoid}
+
+/* fixes */
+.fix{display:grid;grid-template-columns:84px 1fr;padding:32px 0;border-bottom:1px solid var(--hair)}
+.num{font-size:40px;font-weight:300;line-height:1;color:var(--soft);letter-spacing:-.02em}
+.fix h3{font-size:21px;line-height:1.3;font-weight:500;letter-spacing:-.005em;break-after:avoid}
+.chips{display:flex;gap:22px;margin:10px 0 20px;font-size:12px;color:var(--muted)}
+.chip::before{content:"";display:inline-block;width:7px;height:7px;border-radius:50%;margin-right:8px;vertical-align:1px;background:var(--hair)}
+.chip.hi::before{background:var(--hi)}.chip.mid::before{background:var(--mid)}.chip.lo::before{background:var(--lo)}
+.chip:not([class*=" "])::before{display:none}
+dl{display:grid;grid-template-columns:150px 1fr;column-gap:20px;row-gap:14px}
+dt{font-size:11px;letter-spacing:.12em;text-transform:uppercase;color:var(--soft);font-weight:500;padding-top:4px}
+dd{color:#2A2C29}
+dd.task{color:var(--ink);font-weight:500}
+
+/* lists */
+ul.plain{list-style:none;counter-reset:i}
+ul.plain li{display:grid;grid-template-columns:84px 1fr;padding:16px 0;border-bottom:1px solid var(--hair);counter-increment:i}
+ul.plain li::before{content:counter(i,decimal-leading-zero);font-size:13px;color:var(--soft);padding-top:2px}
+
+/* closing */
+.note{margin-top:48px;font-size:12px;color:var(--muted)}
+.cta{margin-top:28px;padding-top:28px;border-top:1px solid var(--ink);display:flex;justify-content:space-between;align-items:flex-end;gap:32px;break-inside:avoid}
+.cta p{font-size:18px;font-weight:300;line-height:1.45;max-width:470px}
+.btn{font-size:13px;font-weight:500;letter-spacing:.04em;text-decoration:none;white-space:nowrap;border-bottom:1.5px solid var(--accent);padding-bottom:3px}
+.btn::after{content:"  →"}
+.foot{margin-top:56px;display:flex;justify-content:space-between;font-size:11px;letter-spacing:.12em;text-transform:uppercase;color:var(--soft)}
+.foot a{color:var(--ink);text-decoration:none;font-weight:500}
+
+@media print{.wrap{padding:0;max-width:none}h1{margin-top:40px}.fix{break-inside:auto}.fix-head,.chips{break-after:avoid}}
+@media (max-width:640px){h1{font-size:32px}.fix,ul.plain li{grid-template-columns:48px 1fr}.num{font-size:28px}dl{grid-template-columns:1fr;row-gap:4px}dd{margin-bottom:10px}.meta{grid-template-columns:90px 1fr}.cta{flex-direction:column;align-items:flex-start}}
+</style>
+</head>
+<body><div class="wrap">
+
+<div class="brand"><span><b>CRO Agent</b> · by Igor Gorb</span><span>{{DATE}}</span></div>
+<h1>Де ця сторінка<br>втрачає <strong>заявки</strong></h1>
+<div class="meta">
+  <span>Сторінка</span><span><a href="{{URL}}">{{URL}}</a></span>
+  <span>Мета</span><span>{{GOAL}}</span>
+  <span>Припущення</span><span>{{ASSUMPTIONS}}</span>
+</div>
+
+<div class="key"><div class="label">Головне</div><p>{{MAIN_LEAK}}</p></div>
+
+<h2>Топ-5 правок</h2>
+
+<article class="fix">
+  <div class="num"><span class="num">1</span></div>
+  <div>
+    <div class="fix-head"><h3>{{FIX_TITLE}}</h3></div>
+    <div class="chips"><span class="chip {{IMPACT_CLASS}}">Вплив: {{IMPACT}}</span><span class="chip">Складність: {{EFFORT}}</span></div>
+    <dl>
+      <dt>Що бачу</dt><dd>{{SEEN}}</dd>
+      <dt>Чому це коштує заявок</dt><dd>{{WHY}}</dd>
+      <dt>Що зробити</dt><dd>{{WHAT}}</dd>
+      <dt>Задача</dt><dd class="task">{{TASK}}</dd>
+    </dl>
+  </div>
+</article>
+<!-- repeat .fix for 2..5 -->
+
+<h2>Що протестувати</h2>
+<ul class="plain"><li>{{TEST}}</li></ul>
+
+<h2>Також помітив</h2>
+<ul class="plain"><li>{{ALSO}}</li></ul>
+
+<h2>Скільки це може коштувати</h2>
+<ul class="plain"><li>{{COST}}</li></ul>
+
+<p class="note">Агент бачить сторінку, але не бачить вашу аналітику, тому це гіпотези, а не замір.</p>
+<div class="cta">
+  <p>Перевірити ці гіпотези на ваших даних і порахувати, скільки заявок втрачає сторінка, можна разом з Igor Gorb.</p>
+  <a class="btn" href="https://igorgorb.com/contact?utm_source=cro-agent&utm_medium=report">igorgorb.com/contact</a>
+</div>
+<div class="foot"><span>CRO Agent by Igor Gorb</span><a href="https://igorgorb.com/?utm_source=cro-agent&utm_medium=report">igorgorb.com</a></div>
+
+</div></body></html>
