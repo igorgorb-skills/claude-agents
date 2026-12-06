@@ -10,7 +10,12 @@
 <style>
 :root{--ink:#121412;--muted:#6E706B;--soft:#9A9C96;--hair:#E6E6E1;--accent:#2F9E62;--hi:#C8402F;--mid:#D9622B;--lo:#9A9C96}
 *{box-sizing:border-box;margin:0;padding:0}
-@page{size:A4;margin:18mm 18mm 16mm}
+@page{size:A4;margin:22mm 18mm 20mm;
+  @top-left{content:"CRO AGENT  ·  BY IGOR GORB";font:500 7.5pt Roboto,Arial,sans-serif;letter-spacing:.18em;color:#121412;vertical-align:bottom;padding-bottom:5mm;border-bottom:.6pt solid #E6E6E1}
+  @top-right{content:"{{PAGE_LABEL}}";font:400 7.5pt Roboto,Arial,sans-serif;letter-spacing:.06em;color:#9A9C96;vertical-align:bottom;padding-bottom:5mm;border-bottom:.6pt solid #E6E6E1}
+  @bottom-left{content:"igorgorb.com";font:500 7.5pt Roboto,Arial,sans-serif;letter-spacing:.06em;color:#121412;vertical-align:top;padding-top:5mm;border-top:.6pt solid #E6E6E1}
+  @bottom-right{content:counter(page) " / " counter(pages);font:400 7.5pt Roboto,Arial,sans-serif;color:#9A9C96;vertical-align:top;padding-top:5mm;border-top:.6pt solid #E6E6E1}}
+@page:first{margin:0;@top-left{content:none;border:0}@top-right{content:none;border:0}@bottom-left{content:none;border:0}@bottom-right{content:none;border:0}}
 html{-webkit-print-color-adjust:exact;print-color-adjust:exact}
 body{background:#fff;color:var(--ink);font-family:Roboto,Arial,sans-serif;font-weight:400;font-size:15px;line-height:1.6}
 .wrap{max-width:780px;margin:0 auto;padding:64px 32px 40px}
@@ -60,21 +65,117 @@ ul.plain li::before{content:counter(i,decimal-leading-zero);font-size:13px;color
 .foot{margin-top:56px;display:flex;justify-content:space-between;font-size:11px;letter-spacing:.12em;text-transform:uppercase;color:var(--soft)}
 .foot a{color:var(--ink);text-decoration:none;font-weight:500}
 
-@media print{.wrap{padding:0;max-width:none}h1{margin-top:40px}.fix{break-inside:auto}.fix-head,.chips{break-after:avoid}}
+
+
+/* cover */
+.cover{display:flex;flex-direction:column;min-height:100vh;padding-bottom:8px}
+.cover .spacer{flex:1}
+.cover h1{font-size:64px;margin-top:22vh}
+.cover .tag{display:inline-block;margin-top:18px;font-size:11px;letter-spacing:.16em;text-transform:uppercase;color:var(--accent);font-weight:500}
+.sign{display:flex;justify-content:space-between;align-items:flex-end;padding-top:18px;border-top:1px solid var(--ink);margin-top:36px;font-size:12px;color:var(--muted)}
+.sign b{display:block;color:var(--ink);font-size:14px;font-weight:500;margin-bottom:2px}
+.sign a{color:var(--ink);text-decoration:none;font-weight:500}
+/* author */
+.author{display:grid;grid-template-columns:1fr auto;gap:24px;align-items:end;margin-top:56px;padding:28px 0 0;border-top:1px solid var(--ink);break-inside:avoid}
+.author b{display:block;font-size:18px;font-weight:500}
+.author p{font-size:13px;color:var(--muted);margin-top:6px;max-width:440px}
+.author ul{list-style:none;text-align:right;font-size:13px;line-height:1.9}
+.author a{text-decoration:none;border-bottom:1px solid var(--hair)}
+/* closing */
+.closing{display:flex;flex-direction:column;margin-top:64px}
+.closing .note{margin:0 0 40px}
+.closing .big{font-size:30px;font-weight:300;line-height:1.25;letter-spacing:-.01em;margin:14px 0 32px;max-width:620px}
+.steps{list-style:none;border-top:1px solid var(--hair);margin-bottom:36px}
+.steps li{display:grid;grid-template-columns:84px 1fr;padding:16px 0;border-bottom:1px solid var(--hair);font-size:16px}
+.steps b{font-weight:400;color:var(--soft);font-size:13px;padding-top:3px}
+.closing .btn{align-self:flex-start;font-size:14px}
+.closing .spacer{flex:1;min-height:40px}
+.closing .author{margin-top:0}
+/* dashboard */
+.kpis{display:grid;grid-template-columns:repeat(4,1fr);margin-top:8px;border-bottom:1px solid var(--hair)}
+.kpi{padding:22px 18px 22px 0}
+.kpi+.kpi{padding-left:18px;border-left:1px solid var(--hair)}
+.kpi b{display:block;font-size:40px;font-weight:300;line-height:1;letter-spacing:-.02em}
+.kpi b.hi{color:var(--hi)}.kpi b.acc{color:var(--accent)}
+.kpi span{display:block;margin-top:10px;font-size:12px;color:var(--muted);line-height:1.4}
+.dash{display:grid;grid-template-columns:1.3fr 1fr;gap:36px;margin-top:8px;break-inside:avoid}
+.dash h4{font-size:11px;letter-spacing:.16em;text-transform:uppercase;color:var(--muted);font-weight:500;margin:26px 0 14px}
+.area{display:grid;grid-template-columns:1fr 72px 62px;align-items:center;gap:10px;padding:8px 0;font-size:13px;border-bottom:1px solid #F1F1EC}.area span{white-space:nowrap}
+.meter{display:grid;grid-template-columns:repeat(3,1fr);gap:3px}
+.meter i{height:6px;border-radius:3px;background:#ECECE7}
+.s1 i:nth-child(-n+3){background:var(--accent)}
+.s2 i:nth-child(-n+2){background:var(--mid)}
+.s3 i:nth-child(-n+1){background:var(--hi)}
+.area em{font-style:normal;font-size:12px;color:var(--muted);text-align:right}
+.matrix{display:grid;grid-template-columns:1fr 1fr;grid-template-rows:118px 118px;border-left:1px solid var(--ink);border-bottom:1px solid var(--ink)}
+.cell{padding:10px;display:flex;flex-wrap:wrap;align-content:flex-start;gap:8px;border-right:1px dashed var(--hair);border-top:1px dashed var(--hair)}
+.cell small{width:100%;white-space:nowrap;font-size:10px;letter-spacing:.12em;text-transform:uppercase;color:var(--soft)}
+.cell.win{background:#F2F8F4}.cell.win small{color:var(--accent);font-weight:500}
+.dot{width:30px;height:30px;border-radius:50%;background:var(--ink);color:#fff;font-size:13px;font-weight:500;display:flex;align-items:center;justify-content:center}
+.ylab{position:absolute;left:-22px;top:50%;transform:rotate(-90deg) translateX(50%);transform-origin:left top;font-size:10px;letter-spacing:.12em;text-transform:uppercase;color:var(--soft);white-space:nowrap}
+.xlab{display:flex;justify-content:space-between;margin:6px 0 0;font-size:10px;letter-spacing:.12em;text-transform:uppercase;color:var(--soft)}
+.lane{padding:6px 0 6px 14px;border-left:3px solid var(--hair);margin-bottom:12px}
+.lane.first{border-left-color:var(--accent)}
+.lane small{display:block;font-size:10px;letter-spacing:.14em;text-transform:uppercase;color:var(--soft);margin-bottom:4px}
+.lane.first small{color:var(--accent);font-weight:500}
+.lane:not(:has(.item)){display:none}
+.item{display:flex;align-items:center;gap:10px;font-size:13px;line-height:1.35;padding:3px 0}
+.item b{flex:none;width:22px;height:22px;border-radius:50%;background:var(--ink);color:#fff;font-size:11px;font-weight:500;display:flex;align-items:center;justify-content:center}
+.funnel{margin-top:8px}
+.frow{display:grid;grid-template-columns:150px 1fr 120px;align-items:center;gap:16px;padding:12px 0;border-bottom:1px solid var(--hair)}
+.frow>span{font-size:13px;color:var(--muted)}
+.bars{display:grid;gap:5px}
+.bar{height:10px;border-radius:5px;background:#D9DAD4}
+.bar.new{background:var(--accent)}
+.fval{text-align:right;font-size:14px;line-height:1.35}
+.fval s{text-decoration:none;color:var(--soft);display:block;font-size:12px}
+.legend{display:flex;gap:20px;margin-top:12px;font-size:12px;color:var(--muted)}
+.legend i{display:inline-block;width:18px;height:8px;border-radius:4px;margin-right:6px;vertical-align:1px}
+@media (max-width:640px){.kpis{grid-template-columns:1fr 1fr}.dash{grid-template-columns:1fr}.frow{grid-template-columns:1fr}}
+
+@media print{.closing{break-before:page;height:253mm;margin-top:0}.cover{min-height:0;height:297mm;padding:22mm 20mm 18mm}.wrap{padding:0}.foot{display:none}.overview{break-before:page}.kpis,.dash{break-inside:avoid}.wrap{padding:0;max-width:none}h1{margin-top:40px}.fix{break-inside:auto}.fix-head,.chips{break-after:avoid}}
 @media (max-width:640px){h1{font-size:32px}.fix,ul.plain li{grid-template-columns:48px 1fr}.num{font-size:28px}dl{grid-template-columns:1fr;row-gap:4px}dd{margin-bottom:10px}.meta{grid-template-columns:90px 1fr}.cta{flex-direction:column;align-items:flex-start}}
 </style>
 </head>
 <body><div class="wrap">
 
+<section class="cover">
 <div class="brand"><span><b>CRO Agent</b> · by Igor Gorb</span><span>{{DATE}}</span></div>
 <h1>Де ця сторінка<br>втрачає <strong>заявки</strong></h1>
+<span class="tag">Аудит конверсії сторінки</span>
+<div class="spacer"></div>
 <div class="meta">
   <span>Сторінка</span><span><a href="{{URL}}">{{URL}}</a></span>
   <span>Мета</span><span>{{GOAL}}</span>
-  <span>Припущення</span><span>{{ASSUMPTIONS}}</span>
+  <span>Контекст</span><span>{{ASSUMPTIONS}}</span>
 </div>
-
 <div class="key"><div class="label">Головне</div><p>{{MAIN_LEAK}}</p></div>
+<div class="sign"><span><b>Igor Gorb</b>SEO, GEO і органічне зростання для B2B та Fintech</span><a href="https://igorgorb.com/?utm_source=cro-agent&utm_medium=report">igorgorb.com</a></div>
+</section>
+
+<h2 class="overview">Огляд</h2>
+<!-- DASHBOARD. KPI: total fixes (5), high-impact count, easy-fix count, estimated extra inquiries/month (or "—" + note "потрібні дані" when no data).
+     AREAS: 7 rows, class s1 = ok (green, "добре"), s2 = weak (orange, "слабко"), s3 = critical (red, "критично").
+     LANES: put each fix as <span class="item"><b>N</b>short name</span> into the right lane; empty lanes hide automatically. FUNNEL section only when the user gave data, otherwise delete it. -->
+<div class="kpis">
+  <div class="kpi"><b>{{KPI_TOTAL}}</b><span>правок, що впливають на заявки</span></div>
+  <div class="kpi"><b class="hi">{{KPI_HIGH}}</b><span>з високим впливом</span></div>
+  <div class="kpi"><b>{{KPI_EASY}}</b><span>можна зробити без розробника</span></div>
+  <div class="kpi"><b class="acc">{{KPI_GAIN}}</b><span>{{KPI_GAIN_NOTE}}</span></div>
+</div>
+<div class="dash">
+  <div>
+    <h4>Стан сторінки по 7 зонах</h4>
+    {{AREAS}}
+  </div>
+  <div>
+    <h4>Порядок впровадження</h4>
+    <div class="lane first"><small>Зробити першими</small>{{M_HI_EASY}}</div>
+    <div class="lane"><small>Запланувати</small>{{M_HI_HARD}}</div>
+    <div class="lane"><small>Додатково</small>{{M_LO_EASY}}</div>
+    <div class="lane"><small>Пізніше</small>{{M_LO_HARD}}</div>
+  </div>
+</div>
 
 <h2>Топ-5 правок</h2>
 
@@ -99,14 +200,31 @@ ul.plain li::before{content:counter(i,decimal-leading-zero);font-size:13px;color
 <h2>Також помітив</h2>
 <ul class="plain"><li>{{ALSO}}</li></ul>
 
+<!-- FUNNEL:START -->
 <h2>Скільки це може коштувати</h2>
+<div class="funnel">{{FUNNEL_ROWS}}</div>
+<div class="legend"><span><i style="background:#D9DAD4"></i>Зараз</span><span><i style="background:var(--accent)"></i>Після правок (прогноз)</span></div>
+<!-- FUNNEL:END -->
+
+<h2>Розрахунок</h2>
 <ul class="plain"><li>{{COST}}</li></ul>
 
-<p class="note">Агент бачить сторінку, але не бачить вашу аналітику, тому це гіпотези, а не замір.</p>
-<div class="cta">
-  <p>Перевірити ці гіпотези на ваших даних і порахувати, скільки заявок втрачає сторінка, можна разом з Igor Gorb.</p>
-  <a class="btn" href="https://igorgorb.com/contact?utm_source=cro-agent&utm_medium=report">igorgorb.com/contact</a>
-</div>
+<p class="note">Агент бачить сторінку, але не бачить вашу аналітику. Для точніших результатів надішліть йому актуальні дані: відвідувачі і заявки на місяць, середній чек, експорт з Search Console або GA4.</p>
+<section class="closing">
+  <div class="label">Наступний крок</div>
+  <p class="big">Перевірити ці гіпотези на ваших даних і порахувати, скільки заявок втрачає сторінка.</p>
+  <ul class="steps">
+    <li><b>01</b>Дивлюсь сторінку разом з GA4, Search Console і CRM</li>
+    <li><b>02</b>Рахую втрачені заявки і виручку по кожній правці</li>
+    <li><b>03</b>Даю план впровадження на 30 днів з пріоритетами</li>
+  </ul>
+  <a class="btn" href="https://igorgorb.com/contact?utm_source=cro-agent&utm_medium=report">Обговорити на igorgorb.com/contact</a>
+  <div class="spacer"></div>
+  <div class="author">
+    <div><b>Igor Gorb</b><p>Практикуючий SEO/GEO-консультант. Будую систему органічного зростання для B2B, Fintech SaaS та IT-компаній: від пошукового трафіку до заявок і виручки.</p></div>
+    <ul><li><a href="https://igorgorb.com/?utm_source=cro-agent&utm_medium=report">igorgorb.com</a></li><li><a href="https://www.linkedin.com/in/seo-garik/">LinkedIn</a></li><li><a href="https://t.me/garikroom">Telegram</a></li></ul>
+  </div>
+</section>
 <div class="foot"><span>CRO Agent by Igor Gorb</span><a href="https://igorgorb.com/?utm_source=cro-agent&utm_medium=report">igorgorb.com</a></div>
 
 </div></body></html>

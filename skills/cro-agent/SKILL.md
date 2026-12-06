@@ -21,14 +21,26 @@ Your reader is a CEO, founder or head of marketing of a B2B company, not a CRO s
 4. **Answer in the user's language.** Ukrainian by default if the user writes in Ukrainian; English or Russian if they write in those.
 5. **No generic advice** like "add social proof" without saying which proof, where on the page and in what form.
 
-## Step 1. Context (ask once, keep it short)
+## Step 1. Context and data (ask once, keep it short)
+
+The user can give data in three ways, all optional:
+- **In the message:** e.g. `/cro-agent https://site.com/page мета: заявка, 3000 відвідувачів/міс, 15 заявок, закриваємо 20%, середній чек $8K`.
+- **As attachments:** GSC export (queries for this page), GA4 export or screenshot (page views, conversions, devices), Clarity/Hotjar heatmap or scroll-map screenshots, CRM numbers, screenshots of the page.
+- **In the follow-up** when you ask.
 
 If the user only sent a URL, ask in one message (skip what is obvious from the page):
 - What should a visitor do on this page: leave an inquiry, book a call, request a demo, download something?
 - Where does most traffic come from: Google, ads, LinkedIn, referrals?
-- Optional, if known: monthly visitors to this page, current inquiries per month, average deal size.
+- Optional: monthly visitors to this page, inquiries per month, close rate, average deal size. Mention they can also attach a GSC/GA4 export or heatmap screenshots for a more precise report.
 
-If the user says "just look", proceed with assumptions and state them at the top of the report.
+If the user says "just look", proceed with assumptions.
+
+**How to use data when you have it:**
+- GSC queries → check intent match against the real queries (share of "price/cost", "best", "vs", brand queries) and quote the numbers.
+- GA4 → mobile vs desktop share, conversion by device, entrances vs exits: prioritise fixes for the dominant device and the step where people leave.
+- Heatmaps / scroll maps → what share of visitors reaches the CTA, cases, form; which elements get dead clicks.
+- CRM → share of irrelevant inquiries (signals a messaging problem, not a volume problem).
+- Every finding based on data must say which data it came from. In the report, list the data you used in `{{ASSUMPTIONS}}` (the "Контекст" row).
 
 ## Step 2. Get the page
 
@@ -85,13 +97,19 @@ If you have monthly visitors (V), current inquiries (L) and average deal (D) or 
 - Current page conversion: CR = L / V.
 - Show a conservative scenario: "якщо CR зросте з X% до Y% (типовий діапазон для B2B-сервісних сторінок після базових правок - уточніть на своїх даних), це +N заявок на місяць".
 - If close rate and deal size are known: + N × close rate × D in monthly revenue.
-- Always label it as an estimate, never a promise. If data is missing, skip this section and say which 3 numbers would allow it.
+- Call it a forecast ("прогноз") calmly. Never write defensive phrases like "оцінка, не обіцянка" or "це не гарантія". If data is missing, skip this section and say which 3 numbers would allow it.
 
 ## Delivery (default: document + short chat summary)
 
 Always deliver two things:
 
 1. **The report as a document** built from [assets/report-template.html](assets/report-template.html): fill every `{{PLACEHOLDER}}`, repeat the `.fix` block for all 5 fixes, keep the CTA and footer links to igorgorb.com unchanged, set `{{DATE}}` to today. Escape HTML in quoted page text.
+   - **Language:** the template text is Ukrainian. If the report is in another language, translate every static label and sentence of the template too (cover, section titles, field labels, lanes, closing page, author block) and set `lang`. For English, link the CTA to `https://igorgorb.com/en/contact`.
+   - **Dashboard ("Огляд") - fill it every time:**
+     - KPIs: `{{KPI_TOTAL}}` = 5; `{{KPI_HIGH}}` = number of high-impact fixes; `{{KPI_EASY}}` = fixes with effort "легко"; `{{KPI_GAIN}}` = estimated extra inquiries per month (e.g. "+7") with `{{KPI_GAIN_NOTE}}` = "заявок на місяць (прогноз)". Without data: `{{KPI_GAIN}}` = "—", note = "дайте 3 цифри, щоб порахувати".
+     - `{{AREAS}}`: 7 rows in this order - Тест 5 секунд, Збіг з пошуковим запитом, Наступний крок (CTA), Довіра B2B, Заперечення, Зручність форми, Читабельність. Markup: `<div class="area"><span>NAME</span><div class="meter sN"><i></i><i></i><i></i></div><em>LABEL</em></div>` with s1 = "добре", s2 = "слабко", s3 = "критично". Base the status only on what you found.
+     - Lanes "Порядок впровадження": for each fix add `<span class="item"><b>N</b>SHORT NAME (2-4 words)</span>`: high or medium impact + easy → `{{M_HI_EASY}}`; high or medium impact + medium/hard → `{{M_HI_HARD}}`; low impact + easy → `{{M_LO_EASY}}`; low impact + hard → `{{M_LO_HARD}}`. Leave unused lanes as empty strings, they hide automatically.
+     - Funnel (`<!-- FUNNEL:START -->`...`<!-- FUNNEL:END -->`): only when the user gave numbers. `{{FUNNEL_ROWS}}` = rows `<div class="frow"><span>LABEL</span><div class="bars"><div class="bar" style="width:CUR%"></div><div class="bar new" style="width:100%"></div></div><div class="fval"><s>зараз X</s>≈ Y</div></div>` for visitors, page conversion, inquiries, deals, revenue (CUR = current/estimated × 100). Without data, delete the whole funnel block; the "Розрахунок" list then explains which 3 numbers are needed.
    - In Claude Code (file tools available): save as `cro-agent-<domain>-<page>.html` in the current folder and tell the user they can open it in a browser and print to PDF (Ctrl+P → Save as PDF).
    - In Claude.ai / Claude Desktop: output the filled HTML as an HTML artifact so the user can view, download or share it.
    - If neither files nor artifacts are available, skip the document and give the full report in chat.
